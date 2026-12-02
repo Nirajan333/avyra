@@ -50,7 +50,8 @@ export default defineConfig(({ mode }) => {
       port: 5173,
       host: true, // listen on all interfaces so ngrok / other devices can reach it
       strictPort: true,
-      allowedHosts: ['cytoplast-giggle-stainable.ngrok-free.dev', true],
+      // Allow any host (ngrok, LAN devices, etc.) during local development.
+      allowedHosts: true,
     },
   }
 })
