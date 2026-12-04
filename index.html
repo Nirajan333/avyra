@@ -3,25 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#FAF3EF" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1E181B" media="(prefers-color-scheme: dark)" />
-    <title>Avyra Beauty</title>
     <meta
       name="description"
-      content="Avyra Beauty: skincare, makeup, on-the-go tools and hair and appearance, made to be carried."
+      content="AVYRA Beauty — cosmetics and daily self-care products."
     />
-    <script>
-      // Set the theme before first paint to avoid a flash. Mirrors src/hooks/useTheme.ts.
-      try {
-        var saved = localStorage.getItem('avyra-theme')
-        var dark = window.matchMedia('(prefers-color-scheme: dark)').matches
-        document.documentElement.dataset.theme = saved || (dark ? 'dark' : 'light')
-      } catch (e) {}
-    </script>
+    <title>AVYRA Beauty</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

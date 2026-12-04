@@ -1,0 +1,26 @@
+.range-card {
+  display: block;
+}
+.range-card__img {
+  aspect-ratio: 381 / 480;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.range-card__img .art {
+  transition: transform 0.5s;
+}
+.range-card:hover .art {
+  transform: scale(1.05);
+}
+.range-card__label {
+  display: block;
+  margin-top: 24px;
+  font-weight: 600;
+  font-size: var(--fs-h3);
+}
+
+@media (max-width: 700px) {
+  .range-card__img {
+    aspect-ratio: 4 / 3;
+  }
+}

@@ -1,0 +1,122 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: var(--header-h);
+  background: #fff;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05);
+}
+.header__inner {
+  height: 100%;
+  padding: 0 var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 1.1rem + 1.3vw, 2.125rem);
+  letter-spacing: 2px;
+  color: var(--primary);
+}
+.logo__sub {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.nav {
+  display: flex;
+  gap: clamp(20px, 3.3vw, 48px);
+}
+.nav a {
+  position: relative;
+  padding: 6px 0;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: var(--primary);
+  transition: width 0.2s;
+}
+.nav a:hover::after,
+.nav a.is-active::after {
+  width: 100%;
+}
+.nav a.is-active {
+  color: var(--primary);
+}
+
+.header__toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  padding: 0 9px;
+  background: none;
+  border: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.header__toggle span {
+  display: block;
+  height: 2px;
+  background: var(--primary);
+  transition: transform 0.25s, opacity 0.25s;
+}
+.header__toggle.is-open span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.header__toggle.is-open span:nth-child(2) {
+  opacity: 0;
+}
+.header__toggle.is-open span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Tablet & phone: nav becomes a dropdown menu */
+@media (max-width: 960px) {
+  .header__toggle {
+    display: flex;
+  }
+  .nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 4px var(--gutter) 16px;
+    background: #fff;
+    box-shadow: 0 14px 24px rgba(0, 0, 0, 0.08);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+  }
+  .nav--open {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+  .nav a {
+    padding: 15px 0;
+    font-size: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .nav a::after {
+    display: none;
+  }
+}

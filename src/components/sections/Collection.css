@@ -1,0 +1,43 @@
+.tiles {
+  --corner: clamp(48px, 8.3vw, 120px);
+  margin: clamp(32px, 4.5vw, 60px) auto 0;
+  max-width: 1145px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(14px, 2.8vw, 40px);
+  align-items: start;
+}
+.tile {
+  aspect-ratio: 355 / 434;
+  overflow: hidden;
+}
+/* outer tiles sit lower than the middle one (as in the Figma layout) */
+.tile--1,
+.tile--3 {
+  margin-top: clamp(0px, 2.6vw, 38px);
+}
+.tile--1 {
+  border-top-left-radius: var(--corner);
+  border-bottom-right-radius: var(--corner);
+}
+.tile--2 {
+  border-radius: 4px;
+}
+.tile--3 {
+  border-bottom-right-radius: var(--corner);
+}
+
+@media (max-width: 700px) {
+  .tiles {
+    grid-template-columns: 1fr;
+    max-width: 440px;
+    gap: 20px;
+  }
+  .tile {
+    aspect-ratio: 4 / 3;
+  }
+  .tile--1,
+  .tile--3 {
+    margin-top: 0;
+  }
+}

@@ -1,0 +1,71 @@
+.hero {
+  position: relative;
+  height: clamp(520px, 52vw, 749px);
+  overflow: hidden;
+}
+.hero__bg {
+  position: absolute;
+  inset: 0;
+}
+
+.hero__card {
+  position: absolute;
+  top: 50%;
+  right: clamp(20px, 6.5vw, 94px);
+  transform: translateY(-46%);
+  width: min(643px, 46%);
+  padding: clamp(24px, 2.7vw, 39px);
+  background: var(--card);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(14px, 1.6vw, 22px);
+}
+.hero h1 {
+  font-size: var(--fs-display);
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--primary);
+}
+.hero h1 span {
+  display: inline;
+}
+.hero__text {
+  max-width: 546px;
+  font-weight: 500;
+  font-size: var(--fs-body);
+  line-height: 1.9;
+}
+.hero .btn {
+  margin-top: 6px;
+}
+
+/* Tablet & phone: card sits below the picture instead of on top of it */
+@media (max-width: 860px) {
+  .hero {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+  }
+  .hero__bg {
+    position: relative;
+    height: clamp(240px, 62vw, 420px);
+    overflow: hidden;
+  }
+  .hero__card {
+    position: relative;
+    top: auto;
+    right: auto;
+    transform: none;
+    width: calc(100% - 2 * var(--gutter));
+    margin: -48px auto 40px;
+  }
+  .hero__text {
+    line-height: 1.7;
+  }
+  .hero .btn {
+    width: 100%;
+  }
+}

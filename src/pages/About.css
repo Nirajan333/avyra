@@ -1,0 +1,116 @@
+.page-hero {
+  background: var(--card);
+  text-align: center;
+  padding: clamp(56px, 8vw, 110px) var(--gutter);
+}
+.page-hero h1 {
+  margin-top: 18px;
+  font-size: var(--fs-display);
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--primary);
+}
+.page-hero__text {
+  margin: 22px auto 0;
+  max-width: 620px;
+  font-weight: 500;
+  font-size: var(--fs-body);
+  line-height: 1.9;
+}
+
+.story {
+  padding: var(--section-y) var(--gutter);
+}
+.story__inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(28px, 5.5vw, 70px);
+  align-items: center;
+}
+.story__media {
+  aspect-ratio: 1 / 1;
+  max-height: 520px;
+  width: 100%;
+  border-radius: clamp(48px, 7vw, 100px) 0 clamp(48px, 7vw, 100px) 0;
+  overflow: hidden;
+}
+.story__copy h2 {
+  font-size: var(--fs-h2);
+  font-weight: 700;
+}
+.story__copy p {
+  margin-top: 22px;
+  font-size: var(--fs-body);
+  line-height: 1.9;
+  color: var(--text-soft);
+}
+.story__copy .btn {
+  margin-top: 32px;
+}
+
+.stats {
+  background: var(--primary-dark);
+  color: #fff;
+}
+.stats__inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: clamp(36px, 4.5vw, 56px) var(--gutter);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  text-align: center;
+}
+.stat strong {
+  display: block;
+  font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.75rem);
+  font-weight: 700;
+}
+.stat span {
+  display: block;
+  margin-top: 8px;
+  font-size: 1rem;
+  opacity: 0.85;
+}
+
+.value__img {
+  aspect-ratio: 381 / 360;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.value h3 {
+  margin-top: 24px;
+  font-size: var(--fs-h3);
+  font-weight: 700;
+}
+.value p {
+  margin: 10px auto 0;
+  max-width: 340px;
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+
+@media (max-width: 860px) {
+  .story__inner {
+    grid-template-columns: 1fr;
+  }
+  .story__media {
+    aspect-ratio: 4 / 3;
+    max-height: none;
+  }
+  .story__copy .btn {
+    width: 100%;
+  }
+}
+@media (max-width: 700px) {
+  .stats__inner {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 32px;
+  }
+  .value__img {
+    aspect-ratio: 4 / 3;
+  }
+}

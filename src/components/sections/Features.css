@@ -1,0 +1,44 @@
+.features {
+  background: var(--tint);
+}
+.features__inner {
+  padding: clamp(28px, 3vw, 40px) var(--gutter);
+  min-height: 150px;
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+.feature {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.7vw, 24px);
+}
+.feature__icon svg {
+  width: clamp(40px, 4vw, 56px);
+  height: clamp(40px, 4vw, 56px);
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.feature h3 {
+  font-size: var(--fs-h3);
+  font-weight: 600;
+}
+.feature p {
+  margin-top: 4px;
+  font-size: 1rem;
+}
+
+/* Tablet & phone: stack the three items */
+@media (max-width: 860px) {
+  .features__inner {
+    grid-template-columns: 1fr;
+    justify-content: start;
+    min-height: 0;
+    gap: 22px;
+  }
+}

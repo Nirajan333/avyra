@@ -1,0 +1,31 @@
+/* Design tokens — colors, type scale and spacing taken from the Figma file.
+   Change a value here and it updates everywhere. */
+:root {
+  /* Colors */
+  --primary: #054c73;
+  --primary-dark: #03344f;
+  --navy-deep: #011c42;
+  --text: #333333;
+  --text-soft: #666666;
+  --bg: #fcfcfc;
+  --tint: #f2f5ff;
+  --card: #dfe9f4;
+  --line: #d7d6d6;
+  --green: #0e5c3f;
+  --error: #b3261e;
+
+  /* Typography (fluid: shrinks smoothly on smaller screens) */
+  --font: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fs-display: clamp(2rem, 1.2rem + 2.6vw, 3.25rem); /* ~32px → 52px */
+  --fs-h2: clamp(1.5rem, 1.2rem + 0.9vw, 2rem); /* 24px → 32px */
+  --fs-h3: clamp(1.125rem, 1rem + 0.5vw, 1.5rem); /* 18px → 24px */
+  --fs-lead: clamp(1rem, 0.9rem + 0.35vw, 1.25rem); /* 16px → 20px */
+  --fs-body: clamp(0.9375rem, 0.9rem + 0.2vw, 1.125rem); /* 15px → 18px */
+
+  /* Layout */
+  --gutter: clamp(20px, 6vw, 120px);
+  --container: 1184px;
+  --header-h: clamp(68px, 8.5vw, 122px);
+  --section-y: clamp(56px, 7vw, 100px);
+  --radius: 12px;
+}
